@@ -1,0 +1,19 @@
+name: reverse-proxy
+
+services:
+  reverse-proxy-app:
+    build: 
+      context: .
+      dockerfile: Dockerfile.dev
+    command: npm run dev
+    ports:
+      - "8080:8080"
+      - "80:80"
+    network_mode: bridge
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/app
+      - node_modules:/app/node_modules
+
+volumes:
+  node_modules:
